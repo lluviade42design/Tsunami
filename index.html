@@ -35,7 +35,7 @@
 </style>
 </head>
 <body>
-    <img src="0001.jpg" alt="P1">
+    <img id="first-menu-page" src="0001.jpg" alt="P1">
 	<img src="0008.jpg" alt="P2">
     <img src="0002.jpg" alt="P3">
     <img src="0003.jpg" alt="P4">
@@ -43,5 +43,52 @@
     <img src="0005.jpg" alt="P6">
     <img src="0006.jpg" alt="P7">
     <img src="0007.jpg" alt="P8">
+    <script>
+        const firstMenuPage = document.getElementById('first-menu-page');
+        const jacksonvilleCalendar = new Intl.DateTimeFormat('en-US', {
+            timeZone: 'America/New_York',
+            year: 'numeric',
+            month: '2-digit'
+        });
+
+        let activeMonth;
+        let specialImage;
+
+        function updateMonthlySpecial() {
+            const dateParts = jacksonvilleCalendar.formatToParts(new Date());
+            const year = dateParts.find(({ type }) => type === 'year').value;
+            const month = dateParts.find(({ type }) => type === 'month').value;
+            const monthKey = year + '-' + month;
+
+            if (monthKey === activeMonth) return;
+            activeMonth = monthKey;
+            specialImage?.remove();
+
+            const image = new Image();
+            specialImage = image;
+            image.alt = 'Monthly special menu';
+
+            const filename = 'SP' + month;
+            const version = '?v=' + monthKey;
+            image.addEventListener('load', () => {
+                if (image === specialImage) firstMenuPage.after(image);
+            }, { once: true });
+            image.addEventListener('error', () => {
+                if (image === specialImage) image.src = filename + '.png' + version;
+            }, { once: true });
+            image.src = filename + '.jpg' + version;
+        }
+
+        function checkAtNextMinute() {
+            updateMonthlySpecial();
+            setTimeout(checkAtNextMinute, 60000 - Date.now() % 60000);
+        }
+
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) updateMonthlySpecial();
+        });
+        window.addEventListener('pageshow', updateMonthlySpecial);
+        checkAtNextMinute();
+    </script>
 </body>
 </html>
