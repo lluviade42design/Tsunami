@@ -19,24 +19,27 @@
         height: auto;
     }
 
+    .monthly-special {
+        grid-column: 1 / -1;
+        justify-self: center;
+    }
+
     @media (min-width: 1025px) and (pointer: fine) {
         body {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 0;
+            max-width: 1200px;
+            margin: 0 auto;
+            column-gap: 0;
         }
 
-        img {
+        .monthly-special {
             max-width: 600px;
-            margin-bottom: 5px;
         }
     }
 </style>
 </head>
 <body>
-    <img id="first-menu-page" src="0001.jpg" alt="P1">
-	<img src="0008.jpg" alt="P2">
+    <img src="0001.jpg" alt="P1">
+	<img id="second-menu-page" src="0008.jpg" alt="P2">
     <img src="0002.jpg" alt="P3">
     <img src="0003.jpg" alt="P4">
     <img src="0004.jpg" alt="P5">
@@ -44,7 +47,7 @@
     <img src="0006.jpg" alt="P7">
     <img src="0007.jpg" alt="P8">
     <script>
-        const firstMenuPage = document.getElementById('first-menu-page');
+        const secondMenuPage = document.getElementById('second-menu-page');
         const jacksonvilleCalendar = new Intl.DateTimeFormat('en-US', {
             timeZone: 'America/New_York',
             year: 'numeric',
@@ -66,12 +69,13 @@
 
             const image = new Image();
             specialImage = image;
+            image.className = 'monthly-special';
             image.alt = 'Monthly special menu';
 
             const filename = 'SP' + month;
             const version = '?v=' + monthKey;
             image.addEventListener('load', () => {
-                if (image === specialImage) firstMenuPage.after(image);
+                if (image === specialImage) secondMenuPage.after(image);
             }, { once: true });
             image.addEventListener('error', () => {
                 if (image === specialImage) image.src = filename + '.png' + version;
